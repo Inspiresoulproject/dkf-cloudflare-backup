@@ -2497,6 +2497,9 @@ function validateAndSubmit(formId, capInputId, capPrefix, successId, errId) {
         if (!body.verificationRequired) {
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({event: formId === 'don-form' ? 'laptop_donation_submit' : (formId === 'con-form' ? 'contact_form_submit' : 'volunteer_form_submit')});
+          if (formId === 'don-form' && body.id && typeof window.gtag === 'function') {
+            window.gtag('event', 'conversion', {send_to: 'AW-18564655542/UOHMCOqC7c4dELbTqJRF', transaction_id: String(body.id)});
+          }
         }
       } else {
         var msg = body.error || ('Error ' + res.status);
