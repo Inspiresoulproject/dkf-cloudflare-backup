@@ -2497,15 +2497,10 @@ function validateAndSubmit(formId, capInputId, capPrefix, successId, errId) {
         if (!body.verificationRequired) {
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({event: formId === 'don-form' ? 'laptop_donation_submit' : (formId === 'con-form' ? 'contact_form_submit' : 'volunteer_form_submit')});
-<<<<<<< HEAD
-          if (formId === 'don-form' && body.id && typeof window.gtag === 'function') {
-            window.gtag('event', 'conversion', {send_to: 'AW-18564655542/UOHMCOqC7c4dELbTqJRF', transaction_id: String(body.id)});
-=======
           if (formId === 'don-form' && typeof window.gtag === 'function') {
             var conversion = {send_to: 'AW-18564655542/UOHMCOqC7c4dELbTqJRF'};
             if (body.id != null && body.id !== '') conversion.transaction_id = String(body.id);
             window.gtag('event', 'conversion', conversion);
->>>>>>> f807225 (Fix Google Ads laptop donation conversion trigger)
           }
         }
       } else {
